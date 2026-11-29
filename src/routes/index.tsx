@@ -167,20 +167,33 @@ function Index() {
       <main>
         <section className="bg-glow">
           <div className="mx-auto max-w-5xl px-6 pb-24 pt-24 md:pt-36">
-            <Reveal>
-              <p className="eyebrow flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{profile.location} · Open to work</p>
-              <h1 className="mt-6 font-display text-5xl font-bold tracking-tight md:text-7xl">{profile.name}</h1>
-              <p className="mt-3 font-display text-2xl text-primary md:text-3xl">{profile.title}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{profile.summary}</p>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild size="lg"><a href={cv.url} download><Download />Download CV</a></Button>
-              <Button asChild size="lg" variant="outline"><a href="#contact"><Mail />Contact me</a></Button>
+            <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_18rem]">
+              <div>
+                <Reveal>
+                  <p className="eyebrow flex items-center gap-2"><MapPin className="h-3.5 w-3.5" />{profile.location} · Open to work</p>
+                  <h1 className="mt-6 font-display text-5xl font-bold tracking-tight lg:text-7xl">{profile.name}</h1>
+                  <p className="mt-3 font-display text-2xl text-primary md:text-3xl">{profile.title}</p>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">{profile.summary}</p>
+                </Reveal>
+                <Reveal delay={0.2}>
+                  <div className="mt-10 flex flex-wrap gap-3">
+                    <Button asChild size="lg"><a href={cv.url} download><Download />Download CV</a></Button>
+                    <Button asChild size="lg" variant="outline"><a href="#contact"><Mail />Contact me</a></Button>
+                  </div>
+                </Reveal>
               </div>
-            </Reveal>
+              <Reveal delay={0.3} className="mx-auto md:mx-0">
+                <div className="rounded-full border border-primary/30 bg-primary/5 p-2">
+                  <img
+                    src={profile.avatar}
+                    alt={`${profile.name} avatar`}
+                    className="h-56 w-56 rounded-full object-cover md:h-64 md:w-64 lg:h-72 lg:w-72"
+                  />
+                </div>
+              </Reveal>
+            </div>
             <Reveal delay={0.3}>
               <dl className="mt-16 grid max-w-xl grid-cols-3 gap-6 border-t border-border pt-8">
               {[["20%+", "faster app response"], ["10+", "features shipped"], ["2", "solo apps on GitHub"]].map(([n, l]) => (

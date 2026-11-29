@@ -1,6 +1,7 @@
 export const profile = {
   name: "Phan Minh Hai",
   title: "Flutter Developer",
+  avatar: "https://cdn.phototourl.com/anon/2026-11-29-060758cf-6997-4812-b280-57484dd1aebd.jpg",
   location: "Hanoi, Vietnam",
   email: "phanminhhai012003@gmail.com",
   phone: "+84 984 238 803",
